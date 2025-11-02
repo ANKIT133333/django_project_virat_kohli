@@ -1,0 +1,369 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+<title>{{ product.name }} - Gallery Detail</title>
+{% endblock title %}
+
+{% block contents %}
+
+<!-- Page Banner -->
+<section id="page-banner" class="pt-105 pb-110 bg_cover" data-overlay="8"
+    style="background-image: url({% static 'app/images/menu-1.jpg'%}); background-position: center; background-size: cover; position: relative;">
+    <div class="overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="page-banner-cont" style="position: relative; z-index: 2;">
+                    <h2 style="color: white; font-size: 3rem; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); margin-bottom: 20px;">
+                        Gallery Details</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb" style="background: transparent; border: none;">
+                            <li class="breadcrumb-item"><a href="{% url 'home' %}" style="color: #ffc107; text-decoration: none;">Home</a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'gallery' %}" style="color: #ffc107; text-decoration: none;">Gallery</a></li>
+                            <!-- <li class="breadcrumb-item active" aria-current="page" style="color: white;"></li> -->
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Detail Section -->
+<section class="product-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Left Image -->
+            <div class="col-lg-6 text-center mb-4 mb-lg-0">
+                <div class="main-image-container">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="main-img img-fluid shadow rounded">
+                    
+                    <!-- Image Navigation -->
+                    <!-- <div class="image-nav">
+                        <button class="nav-btn prev-btn" onclick="previousImage()">
+                            <i class="fa fa-chevron-left"></i>
+                        </button>
+                        <button class="nav-btn next-btn" onclick="nextImage()">
+                            <i class="fa fa-chevron-right"></i>
+                        </button>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Right Product Details -->
+            <div class="col-lg-6">
+                <h3 class="fw-bold">{{ product.name }}</h3>
+                <p class="text-muted">SKU: {{ product.sku }}</p> 
+                
+                <!-- Price -->
+                <div class="price-section mb-3">
+                    <span class="current-price text-success fw-bold fs-4">${{ product.price }}</span>
+                    {% if product.old_price %}
+                        <del class="old-price text-muted ms-2">${{ product.old_price }}</del>
+                    {% endif %}
+                </div>
+
+                <!-- Rating -->
+                <div class="rating mb-3">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= product.rating %}
+                            <i class="fa fa-star text-warning"></i>
+                        {% elif forloop.counter|add:"-0.5" <= product.rating %}
+                            <i class="fa fa-star-half text-warning"></i>
+                        {% else %}
+                            <i class="fa fa-star text-muted"></i>
+                        {% endif %}
+                    {% endfor %}
+                    <small class="ms-2">{{ product.rating }} ({{ product.reviews_count }} reviews)</small>
+                </div>
+
+                <!-- Description -->
+                <p class="mb-4">
+                    {{ product.description|default:"No description available." }}
+                </p>
+
+                <!-- Size Selection -->
+                <div class="mb-3">
+                    <h5>Size</h5>
+                    <select class="form-select w-50" aria-label="Select Size">
+                        <option selected disabled>Choose a size</option>
+                        <option value="L">Large</option>
+                        <option value="M">Medium</option>
+                        <option value="S">Small</option>
+                    </select>
+                </div>
+
+                <!-- Features -->
+                <div class="mb-4">
+                    <h5>Key Features</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fa fa-check text-success me-2"></i>High Quality</li>
+                        <li><i class="fa fa-check text-success me-2"></i>Premium Material</li>
+                        <li><i class="fa fa-check text-success me-2"></i>Durable Design</li>
+                        <li><i class="fa fa-check text-success me-2"></i>Warranty Included</li>
+                    </ul>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-success px-4 me-2" onclick="addToCart()">
+                        <i class="fa fa-shopping-cart me-2"></i>Add to Cart
+                    </button>
+                    <button class="btn btn-primary px-4" onclick="buyNow()">
+                        <i class="fa fa-bolt me-2"></i>Buy Now
+                    </button>
+                </div>
+
+                <!-- Product Info -->
+                <!-- <div class="product-info mt-4">
+                    <div class="info-item">
+                        <i class="fa fa-calendar text-primary me-2"></i>
+                        <span>Added: <strong>{{ product.created_at|date:"M d, Y" }}</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa fa-tag text-primary me-2"></i>
+                        <span>SKU: <strong>{{ product.sku }}</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa fa-star text-primary me-2"></i>
+                        <span>Rating: <strong>{{ product.rating }}/5</strong></span>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Thumbnail Gallery -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h4 class="mb-4">Related Products</h4>
+                <div class="thumbnail-gallery">
+                    <!-- You can add related products here -->
+                    <div class="thumbnail-item" onclick="changeMainImage('{{ product.image.url }}', '{{ product.name }}')">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+                    </div>
+                    <!-- Add more thumbnails as needed -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.product-section {
+    background: #f8f9fa;
+    min-height: 80vh;
+}
+
+.main-image-container {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.main-img {
+    width: 100%;
+    height: 550px;
+    background-size:cover;
+    background-position: center;
+
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.image-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.nav-btn {
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: all;
+}
+
+.nav-btn:hover {
+    background: var(--primary, #FEA116);
+    transform: scale(1.1);
+}
+
+.price-section {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.current-price {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.old-price {
+    font-size: 1.2rem;
+}
+
+.rating i {
+    margin-right: 2px;
+}
+
+.action-buttons .btn {
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.action-buttons .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.product-info {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.thumbnail-gallery {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.thumbnail-item {
+    flex: 0 0 120px;
+    height: 120px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.thumbnail-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.form-select {
+    border-radius: 25px;
+    padding: 10px 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    border-color: var(--primary, #FEA116);
+    box-shadow: 0 0 6px rgba(254, 161, 22, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-img {
+        height: 300px;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .thumbnail-gallery {
+        gap: 10px;
+    }
+    
+    .thumbnail-item {
+        flex: 0 0 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-img {
+        height: 250px;
+    }
+    
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .current-price {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+<script>
+function changeMainImage(src, title) {
+    document.querySelector('.main-img').src = src;
+    document.querySelector('.main-img').alt = title;
+}
+
+function previousImage() {
+    // Add previous image logic here
+    console.log('Previous image clicked');
+}
+
+function nextImage() {
+    // Add next image logic here
+    console.log('Next image clicked');
+}
+
+function addToCart() {
+    alert('Product added to cart!');
+    // Add to cart functionality here
+}
+
+function buyNow() {
+    alert('Redirecting to checkout...');
+    // Buy now functionality here
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') {
+        previousImage();
+    } else if (e.key === 'ArrowRight') {
+        nextImage();
+    }
+});
+</script>
+
+{% endblock contents %}

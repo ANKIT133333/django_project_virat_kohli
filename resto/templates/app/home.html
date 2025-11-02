@@ -1,0 +1,546 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+<title>Home </title>
+{% endblock title %}
+
+{% block contents %}
+
+<section id="slider-part" class="slider-active">
+  <!-- Progress Bar -->
+  <div class="slider-progress"></div>
+
+  <!-- Slide 1 -->
+  <div class="single-slider bg_cover active" style="background-image: url('{% static 'app/images/slider/india.jpeg' %}');">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-7 col-lg-9">
+          <div class="slider-cont" data-wow-delay="50s" data-slide="fadeInUp">
+            <div class="subtitle">Welcome to Excellence</div>
+            <h1 class="text-shadow">Choose the <span class="highlight-text">Right Player </span> for India
+            </h1>
+            <p>"Choose the Right Player for India" likely refers to selecting the best players for the Indian sports teams, 
+            especially cricket, based on criteria like performance, leadership, fitness, popularity, and consistency.
+            </p>
+            <p>
+              Prominent examples include Sachin Tendulkar for his record-breaking achievements and inspirational role, 
+              Virat Kohli for his fitness and effective leadership, and current captain Rohit Sharma for his aggressive batting and extensive six-hitting records. 
+            </p>
+            <div class="cta-section">
+              <ul>
+                <li><a class="main-btn" href="#">Read More</a></li>
+                <li><a class="main-btn main-btn-2" href="#">Get Started</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="single-slider bg_cover" style="background-image:url('{% static 'app/images/slider/world.jpeg' %}');">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-7 col-lg-9">
+          <div class="slider-cont" data-wow-delay="100s" data-slide="fadeInUp">
+            <div class="subtitle">Innovation in Cup</div>
+            <h1 class="text-shadow">Creative <span class="highlight-text">Learning Experience</span></h1>
+            <p>India has a rich history in the Cricket World Cup, having won the ODI World Cup twice (1983, 2011) and the T20 World Cup once (2024). The team is a consistent performer, having participated in every edition of the ODI World Cup,
+              and is known for its strong players and passionate fan base, making it a dominant force in international cricket.</p>
+
+            <div class="cta-section">
+              <ul>
+                <li><a class="main-btn" href="#">Read More</a></li>
+                <li><a class="main-btn main-btn-2" href="#">Get Started</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="single-slider bg_cover" style="background-image:url('{% static 'app/images/slider/rcb.jpeg' %}');">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-7 col-lg-9">
+          <div class="slider-cont" data-wow-delay="150s" data-slide="fadeInUp">
+            <div class="subtitle">Your Success Journey</div>
+            <h1 class="text-shadow">Boost Your <span class="highlight-text">IPL Journey</span></h1>
+            <p>The Indian Premier League (IPL) is a popular Indian Twenty20 (T20) cricket tournament founded by the Board of Control for Cricket in
+              India (BCCI) in 2008. It features city-based franchise teams of professional cricketers from around the world, competing annually between 
+              March and May in a format that includes a round-robin group stage followed by playoffs.</p>
+
+            <div class="cta-section">
+              <ul>
+                <li><a class="main-btn" href="#">Read More</a></li>
+                <li><a class="main-btn main-btn-2" href="#">Get Started</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Arrows -->
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+
+  <!-- Slider Indicators -->
+  <div class="slider-indicators">
+    <span class="slider-indicator active" data-slide="0"></span>
+    <span class="slider-indicator" data-slide="1"></span>
+    <span class="slider-indicator" data-slide="2"></span>
+  </div>
+</section>
+
+
+<!-- Service Start -->
+<div class="container-xxl py-5">
+  <div class="container g-4 pt-5">
+    <div class="row g-4">
+      <div class="col-lg-3 col-sm-6 wow fadeInUp text-start" data-wow-delay="0.1s">
+        <div class="service-item rounded pt-3">
+          <div class="p-4">
+            <i class="fa fa-3x fa-user-tie text-primary mb-4"></i>
+            <h5>Run Machine</h5>
+            <p>"Over 25,000 international runs across formats with unmatched consistency."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="service-item rounded pt-3">
+          <div class="p-4">
+            <i class="fa fa-3x fa-utensils text-primary mb-4"></i>
+            <h5>Fitness Icon</h5>
+            <p>"Revolutionized Indian cricket with his dedication towards fitness and discipline."</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="service-item rounded pt-3">
+          <div class="p-4">
+            <i class="fa fa-3x fa-cart-plus text-primary mb-4"></i>
+            <h5>Captaincy Legacy</h5>
+            <p>"Led India to historic Test wins overseas and shaped a fearless team culture."</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+        <div class="service-item rounded pt-3">
+          <div class="p-4">
+            <i class="fa fa-3x fa-headset text-primary mb-4"></i>
+            <h5>Philanthropy & Inspiration</h5>
+            <p>"Beyond cricket, Virat inspires millions through his foundation and humanitarian efforts."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Service End -->
+
+
+<!-- about us start-->
+
+
+<section id="about-us" class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Image Section -->
+      <div class="col-md-6 mb-3 mb-md-1">
+        <img src="{% static 'app/images/about/4.jpeg' %}" alt="AboutUs" class="img-fluid rounded shadow">
+      </div>
+
+      <!-- Text Section -->
+      <div class="col-md-6">
+        <h2 class="mb-3 text-primary">About Us</h2>
+        <p class="text-muted f-bold">
+          Virat Kohli is a legendary Indian cricketer, considered one of the greatest batsmen of all time, who
+          led India's national team in all formats before retiring from Test cricket.
+        </p>
+
+        <p class="text-muted">
+          Born November 5, 1988, he is known for his aggressive batting, intense fitness regimen, and
+          inspiring leadership, significantly impacting Indian cricket.
+        </p>
+
+        <p class="text-muted">
+          Born November 5, 1988, he is known for his aggressive batting, intense fitness regimen, and
+          inspiring leadership, significantly impacting Indian cricket.
+        </p>
+
+        <p class="text-muted">
+          Born November 5, 1988, he is known for his aggressive batting, intense fitness regimen, and
+          inspiring leadership, significantly impacting Indian cricket.
+        </p>
+        <a href="#contact" class="btn btn-primary mt-2">About More</a>
+
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- about us end-->
+
+
+<!--  menu part start-->
+
+<section id="virat-photos" class="gallery-section py-5">
+  <div class="container pt-2">
+    <div class="row justify-content-center mb-4">
+      <h2 class="text-primary text-center fs-1 fw-bold" data-wow-delay="0.1s">
+        Virat Photos
+      </h2>
+    </div>
+    
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-md-4 col-sm-6">
+        <a href="{% url 'gallery_detail' product.id %}">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded shadow gallery-img">
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!--  menu part end-->
+
+
+
+<!--  video part start-->
+
+<section id="video-feature" class="bg_cover pt-60 pb-110" style="background-image: url(images/bg-1.jpg)">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 order-last order-lg-first">
+        <div class="video text-lg-left text-center pt-50">
+          <a class="Video-popup" href="https://www.youtube.com/watch?v=bRRtdzJH1oE"><i class="fa fa-play"></i></a>
+        </div> <!-- row -->
+      </div>
+      <div class="col-lg-5 offset-lg-1 order-first order-lg-last">
+        <div class="feature pt-50">
+          <div class="feature-title">
+            <h3>Our Best Day</h3>
+          </div>
+          <ul>
+            <li>
+              <div class="singel-feature">
+                <div class="icon">
+                  <img src="{% static 'app/images/all-icon/f-1.png'%}" alt="icon">
+                </div>
+                <div class="cont">
+                  <h4>IPL Cup</h4>
+                  <p>Gravida nibh vel velit auctor aliquetn auci elit cons solliazcitudirem sem
+                    quibibendum sem nibhutis.</p>
+                </div>
+              </div> <!-- singel feature -->
+            </li>
+          </ul>
+        </div> <!-- feature -->
+      </div>
+    </div> <!-- row -->
+  </div> <!-- container -->
+  <div class="feature-bg"></div> <!-- feature bg -->
+</section>
+<!--  video part end-->
+
+<!-- wedding -->
+
+<section id="virat-photos" class="py-5 bg-light">
+  <div class="container pt-2">
+    <div class="row justify-content-center mb-4">
+      <h2 class="text-primary text-center fs-1 fw-bold" data-wow-delay="0.1s">Virat Wedding</h2>
+    </div>
+
+    <div class="row g-4 ">
+      <!-- Image 1 -->
+      {% for product in products %}
+      <div class="col-md-4 col-sm-6">
+        <a href="{% url 'gallery_detail' product.id %}">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded shadow gallery-img">
+        </a>
+      </div>
+      {% endfor %}
+    
+    </div>
+  </div>
+</section>
+<!-- wedding end-->
+
+
+<!-- review  start-->
+
+
+
+
+<!-- review  end-->
+
+<section>
+  <div class="container ">
+    <div id="testimonialCarousel" class="carousel">
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000"></div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="card shadow-sm rounded-3 p-2 g-4">
+            <div class="quotes display-2 ">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/1.jpeg' %}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Jane Doe</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/2.jpeg'%}" alt="imagesimages">
+                <div>
+                  <h5 class="card-title fw-bold">June Doe</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/3.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">John Doe</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/4.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Card title 4</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/5.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Card title 5</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/6.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Card title 6</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/7.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Card title 7</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/8.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Card title 8</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="card shadow-sm rounded-3 p-2">
+            <div class="quotes display-2 text-body-tertiary">
+              <i class="bi bi-quote"></i>
+            </div>
+            <div class="card-body">
+              <p class="card-text">"Some quick example text to build on the card title and make up the
+                bulk of
+                the card's content."</p>
+              <div class="d-flex align-items-center pt-4">
+                <img src="{% static 'app/images/about/9.jpeg'%}" alt="images">
+                <div>
+                  <h5 class="card-title fw-bold">Card title 9</h5>
+                  <span class="text-secondary">CEO, Example Company</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- contact home -->
+<section class="py-5 bg-light" id="book-table">
+  <div class="container">
+    <!-- Heading -->
+    <div class="text-primary">
+      <h2 class="fw-bold text-primary">Book A Table</h2>
+      <p class="text-muted">Reserve your seat in advance with a few simple details.</p>
+    </div>
+
+    <div class="row g-4 align-items-center">
+      <!-- Form -->
+      <div class="col-md-6">
+        <form>
+          <div class="mb-3">
+            <label for="name" class="form-label fw-semibold"></label>
+            <input type="text" class="form-control" id="name" placeholder="Enter your name">
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label fw-semibold"></label>
+            <input type="text" class="form-control" id="phone" placeholder="Enter your phone number">
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold"></label>
+            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+          </div>
+
+          <div class="mb-3">
+            <label for="persons" class="form-label fw-semibold"></label>
+            <select class="form-select" id="persons">
+              <option selected disabled>Choose...</option>
+              <option value="2">2 Persons</option>
+              <option value="3">3 Persons</option>
+              <option value="4">4 Persons</option>
+              <option value="5">5 Persons</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="date" class="form-label fw-semibold"></label>
+            <input type="date" class="form-control" id="date">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Book Now</button>
+        </form>
+      </div>
+
+      <!-- Map -->
+      <div class="col-md-6">
+        <div class="ratio ratio-4x3 rounded shadow">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153189!3d-37.8162797797517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577c7d07d3d7c9b!2sMelbourne%20CBD!5e0!3m2!1sen!2sau!4v1634280000000!5m2!1sen!2sau"
+            style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock contents %}

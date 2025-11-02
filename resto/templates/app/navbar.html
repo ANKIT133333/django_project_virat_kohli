@@ -1,0 +1,43 @@
+{% load static %}
+
+<!-- Navbar & Hero Start -->
+<div class="container-xxl bg-white p-0">
+  <div class="container-xxl position-relative p-0">
+    <nav class="navbar navbar-expand-lg navbar-dark  sticky-top bg-transparent  shadow px-4 px-lg-5 py-3 py-lg-0">
+      <a href="/" class="navbar-brand p-0">
+        <h1 class="text-primary m-0"><i class="fa fa-cricket me-3"></i>Cricket</h1>
+        <!-- <img src="{% static 'app/images/logo.png' %}" alt="Logo"> -->
+      </a>
+
+      <!-- Toggle button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="fa fa-bars"></span>
+      </button>
+
+      <!-- Collapsible Menu -->
+      <div class="collapse navbar-collapse gap-4" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 pe-4">
+          <a href="{% url 'home' %}"  class="nav-item nav-link active">Home</a>
+          <a href="{% url 'about' %}" class="nav-item nav-link">About</a>
+          <a href=" {% url 'gallery' %}" class="nav-item nav-link">Gallery</a>
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+            <div class="dropdown-menu m-0">
+              <a href="{% url 'contact' %}" class="dropdown-item">Booking</a>
+              <a href="#" class="dropdown-item">Our Team</a>
+              <a href="#" class="dropdown-item">Testimonial</a>
+            </div>
+          </div>
+          <a href="{% url 'contact' %}" class="nav-item nav-link">Contact</a>
+        </div>
+
+        <!-- Search Bar -->
+        <form class="search-bar d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" >
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- Navbar & Hero End -->

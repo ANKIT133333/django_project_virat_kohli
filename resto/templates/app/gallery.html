@@ -1,0 +1,265 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+<title>Gallery - Virat Kohli</title>
+{% endblock title %}
+
+<!-- home page -->
+{% block contents %}
+
+
+<section id="page-banner" class="pt-105 pb-110 bg_cover" data-overlay="8"
+  style="background-image: url({% static 'app/images/menu-1.jpg'%}); background-position: center; background-size: cover; position: relative;">
+  <div class="overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);">
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="page-banner-cont" style="position: relative; z-index: 2;">
+          <h2
+            style="color: white; font-size: 3rem; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); margin-bottom: 20px;">
+            Our About</h2>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb" style="background: transparent; border: none;">
+              <li class="breadcrumb-item"><a href="{% url 'home' %}"
+                  style="color: #ffc107; text-decoration: none;">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page" style="color: white;">Gallery</li>
+            </ol>
+          </nav>
+        </div> <!-- page banner cont -->
+      </div>
+    </div> <!-- row -->
+  </div> <!-- container -->
+</section>
+
+<section class="about-section">
+  <div class="container ">
+    <div class="row">
+      <!-- Heading -->
+      <div class="col-12 text-center mb-4">
+        <h3 class="text-primary text-uppercase">About Gallety</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="virat-photos" class="bg-light">
+  <div class="container">
+
+    <!-- Dynamic Product Images -->
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-md-3 col-sm-6">
+        <div class="gallery-item" onclick="redirectToDetail({{ product.id }})">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded shadow gallery-img">
+          <div class="gallery-overlay">
+            <div class="gallery-content">
+              <h5 class="text-white mb-2">{{ product.name }}</h5>
+              <p class="text-white-50 mb-3">{{ product.description|truncatechars:50 }}</p>
+              <div class="gallery-actions">
+                <button class="btn btn-primary btn-sm">
+                  <i class="fa fa-eye me-1"></i>View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* Gallery Item Styles */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.gallery-img {
+  width: 450px;
+  height: 450px;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+  border-radius: 15px;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-content {
+  text-align: center;
+  padding: 20px;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover .gallery-content {
+  transform: translateY(0);
+}
+
+.gallery-content h5 {
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.gallery-content p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.gallery-actions .btn {
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.gallery-actions .btn:hover {
+  background: transparent;
+  border-color: #007bff;
+  color: #007bff;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gallery-img {
+    height: 200px;
+  }
+  
+  .gallery-content {
+    padding: 15px;
+  }
+  
+  .gallery-content h5 {
+    font-size: 16px;
+  }
+  
+  .gallery-content p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery-img {
+    height: 180px;
+  }
+  
+  .gallery-content {
+    padding: 10px;
+  }
+  
+  .gallery-actions .btn {
+    padding: 6px 15px;
+    font-size: 12px;
+  }
+}
+
+/* Animation for loading */
+.gallery-item {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation for multiple items */
+.gallery-item:nth-child(1) { animation-delay: 0.1s; }
+.gallery-item:nth-child(2) { animation-delay: 0.2s; }
+.gallery-item:nth-child(3) { animation-delay: 0.3s; }
+.gallery-item:nth-child(4) { animation-delay: 0.4s; }
+.gallery-item:nth-child(5) { animation-delay: 0.5s; }
+.gallery-item:nth-child(6) { animation-delay: 0.6s; }
+.gallery-item:nth-child(7) { animation-delay: 0.7s; }
+.gallery-item:nth-child(8) { animation-delay: 0.8s; }
+</style>
+
+<script>
+function redirectToDetail(productId) {
+  // Redirect to gallery detail page with product ID
+  window.location.href = `/gallery_detail/${productId}/`;
+}
+
+// Add click event listeners for better accessibility
+document.addEventListener('DOMContentLoaded', function() {
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  
+  galleryItems.forEach(item => {
+    // Add keyboard support
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', 'View product details');
+    
+    // Handle keyboard events
+    item.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const productId = this.getAttribute('onclick').match(/\d+/)[0];
+        redirectToDetail(productId);
+      }
+    });
+    
+    // Add hover sound effect (optional)
+    item.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-5px) scale(1.02)';
+    });
+    
+    item.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0) scale(1)';
+    });
+  });
+});
+
+// Add loading animation
+window.addEventListener('load', function() {
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  galleryItems.forEach((item, index) => {
+    item.style.animationDelay = `${index * 0.1}s`;
+  });
+});
+</script>
+
+{% endblock contents %}

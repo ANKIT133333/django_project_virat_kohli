@@ -1,0 +1,197 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+<title>Gallery - Virat Kohli</title>
+{% endblock title %}
+
+<!-- home page -->
+{% block contents %}
+
+<section id="page-banner" class="pt-105 pb-110 bg_cover" data-overlay="8"
+    style="background-image: url({% static 'app/images/menu-1.jpg'%}); background-position: center; background-size: cover; position: relative;">
+    <div class="overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="page-banner-cont" style="position: relative; z-index: 2;">
+                    <h2
+                        style="color: white; font-size: 3rem; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); margin-bottom: 20px;">
+                        Our Contact</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb" style="background: transparent; border: none;">
+                            <li class="breadcrumb-item"><a href="{% url 'home' %}"
+                                    style="color: #ffc107; text-decoration: none;">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" style="color: white;">Contact</li>
+                        </ol>
+                    </nav>
+                </div> <!-- page banner cont -->
+            </div>
+        </div> <!-- row -->
+    </div> <!-- container -->
+</section>
+
+
+<section class="contact-title text-center py-5">
+    <div class="container">
+
+        <!-- Subtitle with lines -->
+        <div class="section-subtitle d-flex align-items-center justify-content-center mb-2">
+            <span class="line"></span>
+            <span class="text mx-3">CONTACT US</span>
+            <span class="line"></span>
+        </div>
+
+        <!-- Main Title -->
+        <h2 class="fw-bold">Contact For Any Query</h2>
+
+    </div>
+</section>
+<style>
+    .contact-title .section-subtitle {
+        font-size: 16px;
+        font-weight: 600;
+        color: #00bcd4;
+        /* Sky blue */
+        text-transform: uppercase;
+    }
+
+    .contact-title .section-subtitle .line {
+        flex: 1;
+        height: 5px;
+        background: #00bcd4;
+        max-width: 40px;
+        /* small line */
+    }
+
+    .contact-title h2 {
+        font-size: 32px;
+        color: #1a1a2e;
+        /* dark navy */
+        margin-top: 10px;
+    }
+</style>
+
+
+< <section class="contact-section py-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- Left: Contact Form -->
+            <div class="col-lg-8">
+                <h3 class="mb-3 fw-bold">Have you any question?</h3>
+                <p class="mb-4 text-muted">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur, ratione!
+                    Laboriosam est, assumenda. Perferendis, quo alias quaerat aliquid.
+                </p>
+
+                <form class="contact-form p-4 shadow-sm bg-white rounded">
+                    <div class="row">
+                        <!-- Name -->
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" placeholder="Name">
+                        </div>
+                        <!-- Email -->
+                        <div class="col-md-6 mb-3">
+                            <input type="email" class="form-control" placeholder="Email">
+                        </div>
+                        <!-- Phone -->
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" placeholder="Phone">
+                        </div>
+                        <!-- Subject -->
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" placeholder="Subject">
+                        </div>
+                        <!-- Message -->
+                        <div class="col-12 mb-3">
+                            <textarea rows="5" class="form-control" placeholder="Message"></textarea>
+                        </div>
+                        <!-- Submit -->
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-submit px-5 py-2">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Contact Info -->
+            <div class="col-lg-4">
+                <div class="contact-info p-4 bg-light rounded shadow-sm">
+                    <div class="mb-4">
+                        <h5 class="fw-bold"><i class="bi bi-geo-alt text-warning"></i> Shop Address</h5>
+                        <p>34/8, East Hukupura<br>Gifirtok, Sadan<br>Country Name</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold"><i class="bi bi-clock text-warning"></i> Shop Hours</h5>
+                        <p>MON - FRIDAY: 8 to 9 PM<br>SAT - SUN: 10 to 8 PM</p>
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold"><i class="bi bi-person-lines-fill text-warning"></i> Contact</h5>
+                        <p>Phone: +00 111 222 3333<br>Email: support@fruitkha.com</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </section>
+
+    <style>
+        .contact-form .form-control {
+            border-radius: 6px;
+            padding: 12px 15px;
+            font-size: 15px;
+        }
+
+        .btn-submit {
+            background: #f57c00;
+            /* Orange */
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #e65100;
+            color: #fff;
+        }
+
+        .contact-info h5 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .contact-info p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+
+
+    <section>
+        <!-- Google Map -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="map-container rounded shadow-sm">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086574377432!2d-122.41941508468172!3d37.774929279759144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c8e0d123%3A0x1234567890abcdef!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1614072331234"
+                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .map-container iframe {
+            border-radius: 10px;
+        }
+    </style>
+    {% endblock contents %}
